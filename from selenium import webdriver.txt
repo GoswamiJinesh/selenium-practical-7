@@ -1,0 +1,31 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+import time
+
+# Start browser
+service = Service(ChromeDriverManager().install())
+driver = webdriver.Chrome(service=service)
+
+# Open YouTube
+driver.get("https://www.youtube.com")
+
+# Wait for page load
+time.sleep(2)
+
+# Maximize window
+driver.maximize_window()
+
+# Find search box and enter text
+search_box = driver.find_element(By.NAME, "search_query")
+search_box.send_keys("open source software")
+
+# Click search button
+driver.find_element(By.ID, "search-icon-legacy").click()
+
+# Wait to see results
+time.sleep(5)
+
+# Close browser
+driver.quit()
